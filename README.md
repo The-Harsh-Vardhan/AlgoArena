@@ -24,15 +24,53 @@
 
 ## 🌟 Overview
 
-AlgoArena is a comprehensive machine learning platform that transforms the way you approach data analysis. Whether you're a seasoned data scientist or just starting your ML journey, AlgoArena provides an intuitive, powerful environment to explore, analyze, and understand your datasets.
+AlgoArena is a Streamlit app for comparing classical machine learning algorithms on tabular data. Upload a CSV, Excel or JSON file and it detects whether the task is classification or regression, preprocesses the data, trains several models and charts how they compare. A second page walks through a pre-built comparison of 9 classifiers on the UCI Adult Income dataset.
+
+### What it does
+
+- Detects classification vs regression from the target column and preprocesses automatically (missing values, categorical encoding)
+- Trains 7 scikit-learn models per task in the Dynamic Analyzer and compares them side by side
+- Shows interactive Plotly charts: metric comparison, radar chart, feature importance, confusion matrices
+- Includes a notebook-backed comparison of 9 algorithms on Adult Income (below)
+- Ships with a Dockerfile, docker-compose file, pytest suite and a GitHub Actions workflow
+
+### Architecture
+
+```mermaid
+flowchart LR
+    U[User upload: CSV / Excel / JSON] --> A[streamlit_app/app.py]
+    A -->|Dynamic ML Analyzer| D[dynamic_ml_analyzer.py]
+    A -->|Tabular Data page| T[01_Tabular_Data.py]
+    D --> P[detect_problem_type + preprocess_data]
+    P --> M[train_and_evaluate_models: 7 sklearn models]
+    M --> V[Plotly charts: comparison, radar, importance, confusion matrices]
+    T --> N[Adult Income results from notebook]
+    V --> O[Downloadable results]
+```
+
+### Results (Adult Income, 9 classifiers)
+
+From `images/Model Performance Table.csv`:
+
+| Model | Accuracy | Precision | Recall | F1 |
+|-------|---------:|----------:|-------:|---:|
+| LightGBM | 0.8735 | 0.7934 | 0.6778 | 0.7311 |
+| CatBoost | 0.8735 | 0.7912 | 0.6810 | 0.7320 |
+| XGBoost | 0.8684 | 0.7730 | 0.6810 | 0.7241 |
+| Random Forest | 0.8543 | 0.7483 | 0.6412 | 0.6906 |
+| SVM | 0.8472 | 0.7719 | 0.5641 | 0.6518 |
+| KNN | 0.8258 | 0.6768 | 0.5993 | 0.6357 |
+| Logistic Regression | 0.8231 | 0.7445 | 0.4608 | 0.5692 |
+| Decision Tree | 0.8084 | 0.6225 | 0.6209 | 0.6217 |
+| Naive Bayes | 0.7984 | 0.7099 | 0.3471 | 0.4662 |
+
+Docs site: https://the-harsh-vardhan.github.io/AlgoArena/
 
 <div align="center">
 
 ### 🎯 **Try AlgoArena Now - No Installation Required!**
 
 [![🚀 Launch Live Demo](https://img.shields.io/badge/🚀%20Launch%20Live%20Demo-Try%20AlgoArena%20Now-brightgreen.svg?style=for-the-badge)](https://algo-arena.streamlit.app/)
-
-*Upload your dataset and get instant ML insights in seconds!*
 
 </div>
 
@@ -52,7 +90,7 @@ AlgoArena offers two powerful types of tabular data analysis:
 - 📁 **Universal File Support**: CSV, Excel, JSON files
 - 🔍 **Smart Problem Detection**: Automatically detects classification vs regression
 - 🤖 **Intelligent Preprocessing**: Handles missing values, encoding, scaling
-- 📊 **Multiple Algorithms**: 7+ ML algorithms automatically applied
+- 📊 **Multiple Algorithms**: 7 scikit-learn models automatically applied (Random Forest, Logistic Regression, SVM, KNN, Naive Bayes, Decision Tree, Gradient Boosting)
 - 📈 **Interactive Visualizations**: Performance comparisons and insights
 - 📥 **Downloadable Results**: Export your analysis results
 
@@ -267,7 +305,7 @@ docker run -p 8501:8501 \
 
 🐳 **Docker Image**: [harshv777/algoarena](https://hub.docker.com/r/harshv777/algoarena)
 
-For detailed Docker instructions, see [Extras/DOCKER_GUIDE.md](Extras/DOCKER_GUIDE.md)
+For the container setup, see the `Dockerfile` and `docker-compose.yml` in the repo root.
 
 ---
 
@@ -288,13 +326,14 @@ AlgoArena/
 │   ├── preprocessing.py        # Data preprocessing utilities
 │   └── visualization.py       # Visualization utilities
 ├── images/                     # Documentation images
-├── documentation/              # Additional documentation
-│   ├── SETUP.md               # Detailed setup guide
-│   ├── PROJECT_SUMMARY.md     # Project overview
-│   └── DEVELOPER_GUIDE.md     # Developer documentation
-├── README.md                  # Main documentation (this file)
-├── requirements.txt           # Root dependencies
-└── setup.py                   # Package setup
+├── tests/                      # pytest suite (see pytest.ini)
+├── docs/                       # GitHub Pages site
+├── SETUP.md                    # Detailed setup guide
+├── PROJECT_SUMMARY.md          # Project overview
+├── DEVELOPER_GUIDE.md          # Developer documentation
+├── Dockerfile / docker-compose.yml
+├── README.md                   # Main documentation (this file)
+└── requirements.txt            # Root dependencies
 ```
 
 ---
@@ -398,9 +437,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - **[🚀 Live Demo](https://algo-arena.streamlit.app/)** - Try it online now!
 - **[GitHub Repository](https://github.com/The-Harsh-Vardhan/AlgoArena)** - Source code and issues
-- **[Documentation](documentation/)** - Detailed project documentation
-- **[Setup Guide](documentation/SETUP.md)** - Comprehensive installation guide
-- **[Developer Guide](documentation/DEVELOPER_GUIDE.md)** - Technical documentation
+- **[Docs site](https://the-harsh-vardhan.github.io/AlgoArena/)** - Overview and architecture
+- **[Setup Guide](SETUP.md)** - Comprehensive installation guide
+- **[Developer Guide](DEVELOPER_GUIDE.md)** - Technical documentation
 
 ---
 
@@ -418,8 +457,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - 🐛 **Issues**: [GitHub Issues](https://github.com/The-Harsh-Vardhan/AlgoArena/issues)
 - 💬 **Discussions**: [GitHub Discussions](https://github.com/The-Harsh-Vardhan/AlgoArena/discussions)
-- 📧 **Email**: [contact@algoarena.com](mailto:contact@algoarena.com)
-- 🐦 **Twitter**: [@AlgoArena](https://twitter.com/AlgoArena)
 
 ---
 
